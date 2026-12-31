@@ -1,0 +1,103 @@
+@import "@fontsource-variable/geist/index.css";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource/ultra/index.css";
+
+@font-face {
+  font-display: swap;
+  font-family: "Zuume";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../fonts/zuume-bold.woff2") format("woff2");
+}
+
+@font-face {
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  font-family: "Geist Fallback";
+  line-gap-override: 0%;
+  size-adjust: 104.76%;
+  src: local("Arial");
+}
+
+@font-face {
+  ascent-override: 69.68%;
+  descent-override: 25.12%;
+  font-family: "Newsreader Fallback";
+  line-gap-override: 0%;
+  size-adjust: 105.48%;
+  src: local("Times New Roman");
+}
+
+@font-face {
+  ascent-override: 125.55%;
+  descent-override: 29.62%;
+  font-family: "Zuume Fallback";
+  line-gap-override: 0%;
+  size-adjust: 70.89%;
+  src: local("Arial");
+}
+
+@font-face {
+  ascent-override: 64.81%;
+  descent-override: 17.6%;
+  font-family: "Ultra Fallback";
+  line-gap-override: 0%;
+  size-adjust: 155.65%;
+  src: local("Times New Roman");
+}
+
+@theme {
+  --font-sans:
+    "Geist Variable", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-serif:
+    "Newsreader Variable", "Newsreader Fallback", ui-serif, Georgia, serif;
+  --font-zuume: "Zuume", "Zuume Fallback", sans-serif;
+  --font-rating: "Ultra", "Ultra Fallback", serif;
+
+  --text-ui-xs--letter-spacing: 0.013em;
+  --text-ui-sm--letter-spacing: 0.008em;
+  --text-ui-lg--letter-spacing: -0.005em;
+
+  --text-reading: 1rem;
+  --text-reading--line-height: 1.625rem;
+  --text-reading--letter-spacing: -0.003em;
+  --text-title: 1.125rem;
+  --text-title--line-height: 1.5rem;
+  --text-title--letter-spacing: -0.009em;
+  --text-title--font-weight: 600;
+  --text-lede: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  --text-lede--line-height: 1.38;
+  --text-lede--letter-spacing: -0.012em;
+  --text-lede--font-weight: 400;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.875rem;
+  --text-heading--letter-spacing: -0.014em;
+  --text-heading--font-weight: 600;
+  --text-figure: 2.5rem;
+  --text-figure--line-height: 1;
+  --text-figure--font-weight: 700;
+  --text-display-sm: clamp(2.25rem, -0.25rem + 6.25vw, 3.75rem);
+  --text-display-sm--line-height: 1;
+  --text-display-sm--font-weight: 700;
+  --text-display-md: clamp(3rem, 0.5rem + 6.25vw, 4.5rem);
+  --text-display-md--line-height: 1;
+  --text-display-md--font-weight: 700;
+  --text-display-lg: clamp(3.75rem, 9.375vw, 6rem);
+  --text-display-lg--line-height: 1;
+  --text-display-lg--font-weight: 700;
+  --text-display-xl: clamp(4.5rem, -1.3333rem + 14.5833vw, 8rem);
+  --text-display-xl--line-height: 1;
+  --text-display-xl--font-weight: 700;
+
+  --leading-crop: 0.8;
+  --tracking-label: 0.08em;
+  --tracking-credit: 0.16em;
+}
+
+@media (width >= 40rem) {
+  :root {
+    --text-reading: 1.0625rem;
+    --text-reading--line-height: 1.75rem;
+  }
+}

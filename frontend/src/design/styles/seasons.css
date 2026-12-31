@@ -1,0 +1,86 @@
+@layer components {
+  .season-slot {
+    contain: layout;
+    container-type: inline-size;
+
+    pointer-events: none;
+  }
+
+  .season-seat {
+    --season-open: calc(100cqi * 8 / 3);
+
+    width: 100cqi;
+    pointer-events: auto;
+
+    &[data-open] {
+      width: var(--season-open);
+    }
+  }
+
+  .season-still {
+    position: absolute;
+    inset-block: -1px;
+    left: 50%;
+    aspect-ratio: 16 / 9;
+    translate: -50% 0;
+  }
+
+  .season-dim {
+    opacity: 0.2;
+
+    [data-open] > & {
+      opacity: 0;
+    }
+  }
+
+  .season-foot {
+    width: var(--season-open);
+  }
+
+  .season-number {
+    translate: 0 -1.5rem;
+
+    [data-open] & {
+      translate: 0 0;
+    }
+  }
+
+  .season-count {
+    [data-open] & {
+      opacity: 0;
+    }
+  }
+
+  .season-lines {
+    opacity: 0;
+
+    [data-open] & {
+      opacity: 1;
+    }
+  }
+
+  .season-seat,
+  .season-number,
+  .season-dim {
+    transition: var(--spring-smooth-time) var(--spring-smooth);
+    transition-property: width, translate, opacity;
+  }
+
+  .season-count,
+  .season-lines {
+    transition: opacity var(--spring-touch-time) var(--spring-touch);
+  }
+
+  .season-lines {
+    [data-open] & {
+      transition-duration: var(--spring-smooth-time);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .season-seat,
+    .season-number {
+      transition: none;
+    }
+  }
+}

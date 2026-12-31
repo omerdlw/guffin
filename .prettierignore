@@ -1,0 +1,7 @@
+.react-router
+dist
+frontend/public/icons.json
+frontend/docs/design/manifest.json
+backend/drizzle/meta
+
+.playwright-mcp

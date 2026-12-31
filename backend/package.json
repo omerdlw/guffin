@@ -1,0 +1,46 @@
+{
+  "name": "@guffin/backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "imports": {
+    "#*": "./src/*.ts"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
+    "build": "node build.mjs",
+    "start": "NODE_ENV=production node --env-file-if-exists=.env dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "db:migrate": "drizzle-kit migrate --config drizzle.config.ts",
+    "db:new": "drizzle-kit generate --config drizzle.config.ts --custom --name",
+    "sim:catalog": "node sim/catalog.mjs",
+    "sim": "node sim/run.mjs",
+    "sim:verify": "node sim/verify.mjs"
+  },
+  "dependencies": {
+    "@better-auth/passkey": "^1.7.31",
+    "@guffin/shared": "1.0.0",
+    "@hono/node-server": "^2.1.13",
+    "@omerdlw/core": "^1.0.0",
+    "better-auth": "^1.7.31",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.5",
+    "pg": "^8.23.1",
+    "resend": "^6.50.0",
+    "sharp": "^0.35.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript-eslint": "^8.73.0"
+  },
+  "license": "MIT",
+  "author": "Ömer Deliavcı"
+}

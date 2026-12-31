@@ -1,0 +1,60 @@
+[data-choreo="home"] .link-draw {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0%
+    1px;
+  transition: background-size var(--spring-touch-time) var(--spring-touch);
+}
+
+[data-choreo="home"] .link-draw:is(:hover, :focus-visible) {
+  background-size: 100% 1px;
+}
+
+[data-choreo="home"] [data-arrow] {
+  transition: translate var(--spring-touch-time) var(--spring-touch);
+}
+
+[data-choreo="home"] :is(a, button):is(:hover, :focus-visible) [data-arrow] {
+  translate: 3px 0;
+}
+
+[data-choreo="home"] .check-draw path {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  animation: check-draw var(--spring-snappy-time) var(--spring-snappy) forwards;
+}
+
+@keyframes check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-choreo="home"] .link-draw,
+  [data-choreo="home"] [data-arrow] {
+    transition: none;
+  }
+
+  [data-choreo="home"] .check-draw path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-choreo="home"] [data-programme] button {
+    transition:
+      background-color var(--spring-touch-time) var(--spring-touch),
+      color var(--spring-touch-time) var(--spring-touch),
+      opacity var(--spring-touch-time) var(--spring-touch);
+  }
+}
+
+[data-choreo="home"] .reel-iris {
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 58% 52% at 50% 44%,
+    transparent 0%,
+    color-mix(in oklab, var(--color-ui-background) 55%, transparent) 58%,
+    var(--color-ui-background) 100%
+  );
+}

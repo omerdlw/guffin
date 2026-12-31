@@ -1,0 +1,46 @@
+@layer theme, base, components, utilities;
+
+html.reticle,
+html.reticle *:not([data-reticle-off], [data-reticle-off] *, nextjs-portal) {
+  cursor: none !important;
+}
+
+html.reticle nextjs-portal {
+  cursor: auto;
+}
+
+@layer base {
+  html.reticle [data-reticle-off] {
+    cursor: auto;
+  }
+}
+
+@layer components {
+  .ticker-in {
+    animation: ticker-in 220ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+  }
+  .ticker-out {
+    animation: ticker-out 110ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-in {
+      animation: none;
+    }
+    .ticker-out {
+      display: none;
+    }
+  }
+}
+
+@keyframes ticker-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--from, 0.35em));
+  }
+}
+@keyframes ticker-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--to, -0.35em));
+  }
+}

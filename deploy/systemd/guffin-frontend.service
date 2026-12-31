@@ -1,0 +1,23 @@
+[Unit]
+Description=Guffin frontend
+After=network-online.target guffin-backend.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+User=guffin
+WorkingDirectory=/srv/guffin/frontend
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=3000 MALLOC_ARENA_MAX=2
+ExecStart=/usr/bin/node --max-old-space-size=256 --env-file=.env dist/server/index.js
+Restart=always
+RestartSec=2
+TimeoutStopSec=15
+MemoryHigh=512M
+MemoryMax=640M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

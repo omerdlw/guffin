@@ -1,0 +1,22 @@
+@property --edge {
+  inherits: false;
+  initial-value: 0px;
+  syntax: "<length>";
+}
+
+@supports (animation-timeline: scroll()) {
+  .edge-fade {
+    animation: edge-fade linear both;
+    animation-timeline: scroll(self inline);
+    mask-image: linear-gradient(to left, transparent, #000 var(--edge));
+  }
+}
+
+@keyframes edge-fade {
+  from {
+    --edge: 3.5rem;
+  }
+  to {
+    --edge: 0px;
+  }
+}

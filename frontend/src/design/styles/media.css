@@ -1,0 +1,46 @@
+@layer components {
+  .media-drawer {
+    transition:
+      opacity var(--spring-snappy-time) var(--spring-snappy),
+      translate var(--spring-snappy-time) var(--spring-snappy);
+  }
+}
+
+@utility split-pane {
+  --pane-width: 100%;
+  width: var(--pane-width);
+  inset-inline-end: calc(-1 * var(--pane-width));
+  transition: inset-inline-end var(--spring-smooth-time) var(--spring-smooth);
+  html[data-split] & {
+    inset-inline-end: 0;
+    @starting-style {
+      inset-inline-end: calc(-1 * var(--pane-width));
+    }
+  }
+  @media (width >= 64rem) {
+    --pane-width: min(30rem, 40vw);
+  }
+}
+
+@layer components {
+  #main {
+    transition: padding-inline-end var(--spring-smooth-time)
+      var(--spring-smooth);
+  }
+
+  @media (width >= 64rem) {
+    html[data-split] {
+      --split: min(30rem, 40vw);
+    }
+    html[data-split] #main {
+      padding-inline-end: var(--split);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #main,
+    .split-pane {
+      transition: none;
+    }
+  }
+}

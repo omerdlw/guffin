@@ -1,0 +1,72 @@
+import type { JSX } from "react";
+import {
+  cn,
+  FILM_CONTAINER_CLASS,
+  PAGE_CLASS,
+  pageBodyClass,
+  POSTER_FRAME,
+  VIEW_CLASS,
+} from "@/design/tokens";
+import { COMPANY_HERO } from "./classes";
+import { BackdropSkeleton } from "@/design/primitives/backdrop";
+import { DockClear } from "@/design/dock/control";
+import {
+  range,
+  SkeletonBlock,
+  SkeletonText,
+} from "@/design/primitives/skeleton";
+
+const STATS = ["Films", "Since"];
+
+const ROW_TILES = 6;
+
+export function CompanySkeleton(): JSX.Element {
+  return (
+    <main
+      aria-busy="true"
+      className={`overflow-x-clip ${PAGE_CLASS}`}
+      id="main"
+    >
+      <DockClear extra="2rem" />
+      <span className="sr-only">Loading</span>
+      <div className={FILM_CONTAINER_CLASS}>
+        <BackdropSkeleton size="tall" />
+        <div aria-hidden="true" className={pageBodyClass(true, true)}>
+          <div className={COMPANY_HERO.head}>
+            <SkeletonBlock className="h-24 w-48 rounded-ui-md lg:h-32 lg:w-64" />
+            <SkeletonText className={COMPANY_HERO.name} text="Studio Name" />
+            <SkeletonText
+              className={COMPANY_HERO.facts}
+              text="Somewhere, Country · Part of A Parent"
+            />
+            <div className={COMPANY_HERO.stats}>
+              {STATS.map((label) => (
+                <div className={COMPANY_HERO.stat} key={label}>
+                  <SkeletonBlock className="h-7 w-12 rounded-ui-sm" />
+                  <SkeletonText
+                    className={COMPANY_HERO.statLabel}
+                    text={label}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className={VIEW_CLASS}>
+            <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+              {range(ROW_TILES).map((index) => (
+                <SkeletonBlock
+                  className={cn(
+                    `${POSTER_FRAME} w-full rounded-ui-md`,
+                    index >= 3 && "max-sm:hidden",
+                    index >= 4 && "max-lg:hidden",
+                  )}
+                  key={index}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}

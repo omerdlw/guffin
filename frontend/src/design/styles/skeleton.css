@@ -1,0 +1,38 @@
+@layer components {
+  .skeleton {
+    background-color: var(--color-ui-control);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .skeleton-text {
+    -webkit-box-decoration-break: clone;
+    background-image: linear-gradient(
+      var(--color-ui-control),
+      var(--color-ui-control)
+    );
+    background-position: 0 50%;
+    background-repeat: no-repeat;
+    background-size: 100% 0.62em;
+    border-radius: 9999px;
+    box-decoration-break: clone;
+    color: transparent;
+    user-select: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes loading-leave {
+      to {
+        opacity: 0;
+      }
+    }
+
+    [data-loading-ghost] {
+      animation: loading-leave var(--spring-snappy-time) var(--curve-light)
+        forwards;
+    }
+    [data-loading-ghost] * {
+      border-color: transparent !important;
+    }
+  }
+}

@@ -1,0 +1,17 @@
+@layer components {
+  .screen-picture {
+    mask-image: linear-gradient(to top, transparent 2%, #000 52%);
+  }
+
+  .closing-field {
+    --field: oklch(from var(--color-ui-primary) 0.34 calc(c * 0.62) h);
+
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      oklch(from var(--field) l c h / 0.55) 45%,
+      var(--field)
+    );
+    box-shadow: 0 16rem 0 0 var(--field);
+  }
+}

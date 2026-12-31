@@ -1,0 +1,33 @@
+@property --film-page {
+  syntax: "<color>";
+  inherits: true;
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- @property takes no var() */
+  initial-value: #000000;
+}
+
+@property --film-accent {
+  syntax: "<color>";
+  inherits: true;
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- @property takes no var() */
+  initial-value: #f5f5f5;
+}
+
+:root.ui-dark,
+.ui-dark [data-ambient] {
+  --film-page: oklch(from var(--ambient-page, #000000) l min(c, 0.022) h);
+  --film-accent: oklch(
+    from var(--ambient-vibrant, #f5f5f5) max(l, 0.76) min(c, 0.085) h
+  );
+
+  --color-ui-background: var(--film-page);
+  --color-ui-overlay: color-mix(in oklab, white 9%, var(--film-page));
+  --color-ui-primary: var(--film-accent);
+  --color-ui-primary-hover: var(--ambient-vibrant-90, oklch(1 0 0));
+  --color-ui-primary-foreground: var(--ambient-vibrant-15, oklch(0.2 0 0));
+  --color-ui-ring: var(--ambient-vibrant-90, oklch(0.85 0 0));
+  --color-ui-border: oklch(1 0 0 / 0.13);
+  --color-ui-border-strong: oklch(1 0 0 / 0.19);
+  --color-ui-control: oklch(1 0 0 / 0.05);
+  --color-ui-control-hover: oklch(1 0 0 / 0.07);
+  --color-ui-control-active: oklch(1 0 0 / 0.1);
+}

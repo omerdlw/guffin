@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": { "allowJs": true, "checkJs": false },
+  "include": ["src/**/*.ts", "sim/**/*.ts", "*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,36 @@
+.chorus [data-voice] {
+  transition: opacity 0.6s ease;
+}
+
+.chorus [data-voice="waiting"],
+.chorus [data-voice="forming"] [data-review-text] {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chorus:has([data-voice="formed"]:hover) [data-voice="formed"]:not(:hover) {
+    opacity: 0.4;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (width >= 64rem) {
+    .chorus {
+      view-timeline: --chorus block;
+    }
+
+    .chorus-column:nth-child(even) {
+      animation: chorus-rise linear both;
+      animation-timeline: --chorus;
+    }
+  }
+}
+
+@keyframes chorus-rise {
+  from {
+    translate: 0 6rem;
+  }
+  to {
+    translate: 0 -1.5rem;
+  }
+}

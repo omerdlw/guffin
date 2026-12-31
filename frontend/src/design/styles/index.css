@@ -1,0 +1,16 @@
+@import "@omerdlw/ui-sdk/styles.css";
+
+@import "./type.css";
+@import "./ambient.css";
+@import "./base.css";
+@import "./springs.css";
+@import "./entrance.css";
+@import "./skeleton.css";
+@import "./dock.css";
+@import "./tip.css";
+@import "./media.css";
+@import "./home.css";
+@import "./cast.css";
+@import "./detail.css";
+@import "./seasons.css";
+@import "./person.css";

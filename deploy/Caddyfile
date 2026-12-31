@@ -1,0 +1,8 @@
+guffin.film {
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Real-IP {remote_host}
+		header_up -Cf-Connecting-Ip
+		header_up -Cf-Ipcountry
+		header_up X-Forwarded-Host {host}
+	}
+}

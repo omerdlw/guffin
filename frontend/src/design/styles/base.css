@@ -1,0 +1,312 @@
+@custom-variant hover {
+  &:focus-visible {
+    @slot;
+  }
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+@custom-variant data-hovered (&:is([data-hovered], [data-focused]));
+
+@theme {
+  --color-watched: oklch(0.8 0.15 152);
+  --color-listed: oklch(0.8 0.11 232);
+  --color-liked: oklch(0.78 0.14 25);
+
+  --radius-hair: var(--corner-hair);
+  --radius-mark: var(--corner-mark);
+  --radius-ui-xs: var(--corner-xs);
+  --radius-ui-sm: var(--corner-sm);
+  --radius-ui-md: var(--corner-md);
+  --radius-ui-lg: var(--corner-lg);
+  --radius-shell: var(--corner-shell);
+  --radius-row: var(--corner-row);
+  --radius-tile: var(--corner-tile);
+  --radius-xs: initial;
+  --radius-sm: initial;
+  --radius-md: initial;
+  --radius-lg: initial;
+  --radius-xl: initial;
+  --radius-2xl: initial;
+  --radius-3xl: initial;
+  --radius-4xl: initial;
+
+  --container-measure: 62ch;
+  --container-measure-narrow: 44ch;
+  --spacing-scroll-sm: min(52dvh, 24rem);
+  --spacing-scroll-lg: min(56dvh, 34rem);
+
+  --shadow-raised:
+    0 0 0 0.5px oklch(0 0 0 / 0.16), 0 2px 8px oklch(0 0 0 / 0.12);
+  --shadow-floating:
+    0 0 0 0.5px oklch(0 0 0 / 0.25), 0 8px 32px -4px oklch(0 0 0 / 0.3),
+    0 24px 64px -20px oklch(0 0 0 / 0.45);
+}
+
+:root {
+  --hairline: 1px;
+
+  @media (min-resolution: 2dppx) {
+    --hairline: 0.5px;
+  }
+}
+
+@utility ring-1 {
+  --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0
+    calc(var(--hairline) + var(--tw-ring-offset-width))
+    var(--tw-ring-color, currentcolor);
+}
+
+@utility border {
+  border-width: var(--hairline);
+}
+@utility border-t {
+  border-top-width: var(--hairline);
+}
+@utility border-b {
+  border-bottom-width: var(--hairline);
+}
+@utility border-l {
+  border-left-width: var(--hairline);
+}
+@utility border-s {
+  border-inline-start-width: var(--hairline);
+}
+@utility border-x {
+  border-inline-width: var(--hairline);
+}
+@utility border-y {
+  border-block-width: var(--hairline);
+}
+@utility divide-x {
+  & > :not(:last-child) {
+    border-inline-end-width: var(--hairline);
+  }
+}
+@utility divide-y {
+  & > :not(:last-child) {
+    border-bottom-width: var(--hairline);
+  }
+}
+
+@utility center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@utility pane {
+  --color-ui-foreground-muted: oklch(
+    from var(--color-ui-background) 0.9 min(calc(c* 1.2), 0.035) h
+  );
+  --color-ui-danger: oklch(0.93 0.043 22);
+  --pane-fill: oklch(from var(--color-ui-background) l c h / 0.65);
+  --pane-hover: color-mix(
+    in oklab,
+    var(--color-ui-foreground) 6%,
+    var(--pane-fill)
+  );
+
+  background-color: var(--pane-fill);
+
+  @apply backdrop-blur-xs;
+
+  &[data-part] {
+    background-color: var(--pane-fill);
+  }
+  &[data-part]:is([data-hovered], [data-focused], [data-open]) {
+    background-color: var(--pane-hover);
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    --pane-fill: var(--color-ui-overlay);
+    backdrop-filter: none;
+  }
+}
+
+@utility plate {
+  --plate-hover: color-mix(
+    in oklab,
+    var(--color-ui-foreground) 5%,
+    var(--plate-fill)
+  );
+
+  background-color: var(--plate-fill);
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    background-color: var(--color-ui-overlay);
+  }
+}
+
+:root.ui-dark {
+  --plate-fill: color-mix(
+    in oklab,
+    var(--color-ui-foreground) 7%,
+    oklch(from var(--color-ui-background) l c h / 0.6)
+  );
+}
+
+[data-part]:is(.bg-ui-control, .ui\:bg-ui-control):not(
+    .pane,
+    .pane *,
+    .bg-ui-overlay *,
+    [data-part="avatar"],
+    [data-part="image"]
+  ) {
+  --color-ui-control: color-mix(in oklab, var(--film-page) 60%, transparent);
+  --color-ui-control-hover: color-mix(
+    in oklab,
+    white 6%,
+    color-mix(in oklab, var(--film-page) 60%, transparent)
+  );
+}
+
+[data-part="segmented"].bg-ui-control:not(.pane) {
+  box-shadow: inset 0 0 0 var(--hairline) var(--color-ui-border);
+}
+
+@utility soft-ring {
+  transition: box-shadow var(--soft-time) var(--soft-ease);
+}
+
+@utility soft-fade {
+  transition: opacity var(--soft-time) var(--soft-ease);
+}
+
+@utility stars {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.74 3.98 L14.26 8.05 Q14.47 8.60 15.06 8.63 L19.40 8.82 Q21.51 8.91 19.85 10.23 L16.45 12.93 Q15.99 13.30 16.15 13.87 L17.31 18.05 Q17.88 20.09 16.12 18.92 L12.49 16.53 Q12 16.20 11.51 16.53 L7.88 18.92 Q6.12 20.09 6.69 18.05 L7.85 13.87 Q8.01 13.30 7.55 12.93 L4.15 10.23 Q2.49 8.91 4.60 8.82 L8.94 8.63 Q9.53 8.60 9.74 8.05 L11.26 3.98 Q12 2 12.74 3.98Z'/%3E%3C/svg%3E");
+  mask-position: left calc(50% + var(--star-size) * 0.0347);
+  mask-repeat: space no-repeat;
+  mask-size: var(--star-size) var(--star-size);
+}
+
+@utility hit {
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::before {
+      content: "";
+      inset: min(0px, calc((100% - 44px) / 2));
+      position: absolute;
+    }
+  }
+}
+
+@layer base {
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+
+  html {
+    --ambient-page: #000000;
+  }
+
+  html {
+    background: var(--color-ui-background);
+    overflow-anchor: none;
+  }
+
+  * {
+    outline: 0 solid transparent;
+    scrollbar-width: none;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-ui-primary) 30%, transparent);
+  }
+
+  :where(
+    button,
+    a[href],
+    summary,
+    label,
+    [role="button"],
+    [role="link"],
+    [role="tab"],
+    [role="option"],
+    [role="menuitem"],
+    [class*="hover:"]
+  ) {
+    transition-duration: var(--soft-time);
+    transition-property:
+      color, background-color, border-color, text-decoration-color, fill,
+      stroke, box-shadow, opacity;
+    transition-timing-function: var(--soft-ease);
+  }
+
+  .skip-link {
+    background: var(--color-ui-overlay);
+    border-radius: var(--radius-ui-md);
+    color: var(--color-ui-foreground);
+    left: 1rem;
+    padding: 0.5rem 1rem;
+    position: fixed;
+    top: 1rem;
+    translate: 0 -200%;
+    z-index: 300;
+  }
+  .skip-link:focus-visible {
+    translate: none;
+  }
+}
+
+[data-part] {
+  outline-color: transparent;
+}
+:focus-visible,
+[data-focused] {
+  outline: 2px solid transparent;
+}
+[data-focused]:is(.bg-ui-control, .ui\:bg-ui-control):not([data-invalid]) {
+  --tw-ring-color: var(--color-ui-border-strong);
+}
+
+[data-part]:is(
+  [data-part="button"],
+  [data-part="select"],
+  [data-part="input"],
+  [data-part="textarea-box"]
+) {
+  transition-duration: var(--soft-time);
+  transition-timing-function: var(--soft-ease);
+}
+
+:is(
+  .dock-action,
+  .press-field,
+  [data-part="segmented"],
+  [data-part="input"],
+  [data-part="textarea-box"]
+) {
+  transition-duration: var(--soft-time);
+  transition-property:
+    color, background-color, border-color, box-shadow, opacity, scale;
+  transition-timing-function: var(--soft-ease);
+}
+.dock-action:active:not(:disabled) {
+  scale: 0.98;
+}
+[data-part="segmented"]:active,
+:is(.press-field, [data-part="input"], [data-part="textarea-box"]):active:not(
+    :has(button:active)
+  ) {
+  scale: 0.98;
+}
+.press-field [data-part="textarea-box"] {
+  scale: none;
+}
+
+[data-part][data-open].ring-1 {
+  --tw-ring-color: var(--color-ui-border);
+}
+
+@layer utilities {
+  [data-part="input"]:has(
+    > [data-part="input-end"] > button:not([data-part="input-action"])
+  ) {
+    padding-inline-end: 0.25rem;
+  }
+}

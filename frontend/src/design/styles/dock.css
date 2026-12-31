@@ -1,0 +1,204 @@
+@property --asked {
+  inherits: false;
+  initial-value: 0;
+  syntax: "<number>";
+}
+
+@property --dock-controls {
+  inherits: false;
+  initial-value: 1;
+  syntax: "<number>";
+}
+
+@keyframes confirm-shown {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes confirm-gone {
+  to {
+    opacity: 0;
+  }
+}
+
+@layer components {
+  .dock-root {
+    transition:
+      translate var(--spring-smooth-time) var(--spring-smooth),
+      inset-inline-end var(--spring-smooth-time) var(--spring-smooth);
+  }
+  html:not([data-dock-up]) .dock-root {
+    translate: 0 calc(100% + 2rem);
+    visibility: hidden;
+  }
+
+  html[data-dock-sunk] .dock-root:not(:has(:focus-visible)) {
+    --sink-ease: cubic-bezier(0.5, -0.12, 0.75, 0.4);
+    --sink-time: 0.6s;
+
+    transition:
+      translate var(--sink-time) var(--sink-ease),
+      visibility 0s var(--sink-time);
+    translate: 0 var(--dock-under, 12rem);
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dock-root {
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #dock-card-stack[data-controls-hidden="false"]
+      > .dock-card[data-ghost="true"],
+    #dock-card-stack:has(> .dock-card[data-anchored="true"])
+      > .dock-card[data-ghost="true"] {
+      transition: visibility 0s var(--spring-smooth-time);
+    }
+
+    #dock-card-stack:has(> .dock-card[data-anchored="true"])
+      > .dock-card[data-ghost="true"] {
+      min-height: 6rem;
+    }
+
+    #dock-card-stack
+      > .dock-card.dock-card[data-ghost="true"][data-peek="true"] {
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    .dock-surface
+      [data-scene-part="item"]:nth-child(2 of [data-scene-part="item"]) {
+      --i: 1;
+    }
+    .dock-surface
+      [data-scene-part="item"]:nth-child(3 of [data-scene-part="item"]) {
+      --i: 2;
+    }
+    .dock-surface
+      [data-scene-part="item"]:nth-child(4 of [data-scene-part="item"]) {
+      --i: 3;
+    }
+    .dock-surface
+      [data-scene-part="item"]:nth-child(n + 5 of [data-scene-part="item"]) {
+      --i: 4;
+    }
+  }
+
+  .sentence-star {
+    background: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.74 3.98 L14.26 8.05 Q14.47 8.60 15.06 8.63 L19.40 8.82 Q21.51 8.91 19.85 10.23 L16.45 12.93 Q15.99 13.30 16.15 13.87 L17.31 18.05 Q17.88 20.09 16.12 18.92 L12.49 16.53 Q12 16.20 11.51 16.53 L7.88 18.92 Q6.12 20.09 6.69 18.05 L7.85 13.87 Q8.01 13.30 7.55 12.93 L4.15 10.23 Q2.49 8.91 4.60 8.82 L8.94 8.63 Q9.53 8.60 9.74 8.05 L11.26 3.98 Q12 2 12.74 3.98Z'/%3E%3C/svg%3E")
+      left center / 2rem 2rem no-repeat;
+  }
+  .sentence-star[data-half="right"] {
+    mask-position: right center;
+  }
+
+  .dock-surface-content {
+    --asked: 0;
+
+    transition: --asked var(--swap-in-time) var(--curve-light)
+      var(--swap-out-time);
+  }
+  .dock-surface-content:has(~ [data-placement="surface"]) {
+    mask-image: linear-gradient(
+      to top,
+      rgb(0 0 0 / calc(1 - var(--asked))) 3.5rem,
+      #000 4.5rem
+    );
+  }
+  .dock-surface-content:has(
+    ~ [data-placement="surface"] [data-confirm="asking"]
+  ) {
+    --asked: 1;
+
+    transition: --asked var(--swap-out-time) var(--curve-light);
+  }
+  [data-placement="surface"] [data-confirm="asking"] {
+    animation: confirm-shown var(--swap-in-time) var(--curve-light)
+      var(--swap-out-time) both;
+  }
+  [data-placement="surface"] [data-confirm="answered"] {
+    animation: confirm-gone var(--swap-out-time) var(--curve-light) both;
+  }
+
+  .spotlight-frame {
+    --foot: 0px;
+
+    [data-spotlight] > :last-child {
+      transform: translateY(var(--foot));
+    }
+    [data-spotlight] > :not(:last-child) {
+      clip-path: inset(0 0 max(0px, -1 * var(--foot)));
+    }
+  }
+  [data-dock-layer] :has(.spotlight-frame) {
+    overflow: visible !important;
+  }
+
+  .dock-surface > [data-surface-header] {
+    margin-bottom: 0.625rem;
+  }
+
+  .dock-controls {
+    opacity: 1 !important;
+    will-change: transform !important;
+  }
+  .dock-controls * {
+    --dock-controls: inherit;
+  }
+  .dock-controls > * > :not(.pane, :has(.pane)),
+  .dock-controls .pane {
+    opacity: calc(var(--dock-controls) * var(--dock-control, 1));
+    transition-property: color, background-color, box-shadow;
+  }
+  .dock-controls .pane:disabled {
+    --dock-control: 0.5;
+  }
+
+  [data-dock-lifted] {
+    opacity: 0.15;
+  }
+  html[data-dock-carrying],
+  html[data-dock-carrying] * {
+    cursor: grabbing;
+  }
+
+  html[data-dock-carrying] main {
+    pointer-events: none;
+  }
+
+  .dock-card[data-ghost="true"]:not([data-peek="true"]) {
+    visibility: hidden;
+  }
+
+  [data-scene-part="dock-hover"] {
+    background: var(--color-ui-control-hover);
+    opacity: 0;
+    transition: opacity var(--soft-time) var(--soft-ease);
+  }
+  [data-scene-part="dock-hover"][data-shown="true"],
+  [data-scene-part="dock-hover"][data-shown="landing"] {
+    opacity: 1;
+  }
+  [data-scene-part="dock-hover"][data-shown="true"] {
+    transition-property: opacity, translate, width, height;
+    transition-duration:
+      var(--soft-time), var(--pan-time), var(--pan-time), var(--pan-time);
+    transition-timing-function:
+      var(--soft-ease), var(--spring-smooth), var(--spring-smooth),
+      var(--spring-smooth);
+  }
+}
+
+.dock-command {
+  transition:
+    color var(--soft-time) var(--soft-ease),
+    background-color var(--soft-time) var(--soft-ease),
+    scale var(--soft-time) var(--soft-ease);
+}
+.dock-command:active {
+  scale: 0.92;
+}

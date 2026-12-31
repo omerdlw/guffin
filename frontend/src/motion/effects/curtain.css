@@ -1,0 +1,18 @@
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .screen-curtain {
+      animation: screen-open linear both;
+      animation-range: entry 35% cover 48%;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes screen-open {
+  from {
+    clip-path: inset(0 max(1rem, (100vw - 68rem) / 2) round 1.5rem);
+  }
+  to {
+    clip-path: inset(0 0 round 0);
+  }
+}

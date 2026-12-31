@@ -1,0 +1,180 @@
+@layer components {
+  .follow-sheet {
+    opacity: 0;
+    transition-duration: var(--spring-touch-time);
+    transition-property: transform, width, height, opacity, background-color;
+    transition-timing-function: var(--spring-touch);
+  }
+  .follow-sheet[data-on="true"] {
+    opacity: 1;
+  }
+  [data-entrance]:not([data-scene-phase="entered"]) .follow-sheet[data-rest] {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .follow-sheet {
+      transition-property: opacity;
+    }
+  }
+
+  [data-entrance]:is(
+      [data-choreo="feature"],
+      [data-choreo="serial"],
+      [data-choreo="detail"],
+      [data-choreo="person"]
+    ):not([data-whole], [data-carried]) {
+    --scene-fade: 4.6s;
+  }
+  [data-entrance][data-choreo="person"][data-framed]:not([data-whole]) {
+    --scene-fade: 4.236s;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:is([data-hand-light], [data-veiled], [data-poster-held])
+      [data-entrance]:not([data-scene-phase="entered"])
+      [data-scene-part]:not([data-scene-part="backdrop"]):not(
+        [data-scene-part] [data-scene-part]
+      ):is([data-hero], [data-hero] *),
+    [data-entrance]:not(
+        [data-carried],
+        [data-unlit],
+        [data-choreo="account"],
+        [data-scene-phase="entered"]
+      ):has(:is([data-backdrop], [data-reel]):not([data-ready]))
+      [data-scene-part]:not([data-scene-part="backdrop"]):not(
+        [data-scene-part] [data-scene-part]
+      ):is([data-hero], [data-hero] *),
+    [data-entrance]:not([data-scene-phase="entered"])[data-carried="reel"]
+      [data-beside-row]:not([data-dressed])
+      [data-beside] {
+      animation: none !important;
+      opacity: 0 !important;
+    }
+  }
+
+  [data-entrance][data-carried="reel"] [data-beside][data-scene-part],
+  [data-entrance][data-framed] [data-scene-part="portrait"][data-scene-part] {
+    animation: none !important;
+  }
+
+  html[data-quiet] main {
+    --soft-time: 0s;
+
+    & [data-section]:not([data-hero], [data-awake]) {
+      contain-intrinsic-size: auto 40rem;
+      content-visibility: auto;
+    }
+  }
+  html:is([data-carrying], [data-reeling]) main[aria-busy="true"],
+  html:is([data-carrying], [data-reeling])
+    :is([data-loading]:not([data-part]), [data-loading-ghost])
+    > * {
+    visibility: hidden;
+  }
+  [data-reticle] > [data-scene-part="body"] {
+    --reticle-time: 0.16s;
+
+    transition: opacity var(--reticle-time);
+  }
+  html[data-carrying] [data-reticle] > [data-scene-part="body"],
+  html[data-falling]
+    [data-reticle]
+    > :is([data-scene-part="body"], [data-scene-part="caption"]) {
+    opacity: 0 !important;
+  }
+  @keyframes part-arrive {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+  @keyframes page-arrive {
+    from {
+      filter: blur(var(--fade-blur));
+      opacity: 0;
+    }
+  }
+  @keyframes skeleton-wait {
+    from,
+    to {
+      visibility: hidden;
+    }
+  }
+  [data-swap],
+  [data-swap-children] > * {
+    animation: part-arrive var(--spring-touch-time) var(--spring-touch)
+      backwards;
+  }
+  main [data-swap],
+  main [data-swap-children] > * {
+    animation: page-arrive var(--fade-time) var(--fade-ease) backwards;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-opened])
+      main:not([aria-busy="true"])
+      :is(main > *, :has([data-scene-part="backdrop"]) > *):not(
+        [data-scene-part="backdrop"],
+        :has([data-scene-part="backdrop"]),
+        :has([data-loading]:not([data-part]), [data-loading-ghost]),
+        [data-reel] > [aria-hidden="true"],
+        [data-loading]:not([data-part]),
+        [data-swap],
+        [data-reveal="off"],
+        .ages,
+        .chorus
+      ) {
+      animation: page-arrive var(--scene-fade, var(--fade-time))
+        var(--fade-ease) backwards;
+    }
+
+    html:not([data-opened]):is(
+        [data-hand-light],
+        [data-veiled],
+        [data-poster-held]
+      )
+      main:not([aria-busy="true"])
+      :is(main > *, :has([data-scene-part="backdrop"]) > *):not(
+        [data-scene-part="backdrop"],
+        :has([data-scene-part="backdrop"]),
+        :has([data-loading]:not([data-part]), [data-loading-ghost]),
+        [data-reel] > [aria-hidden="true"],
+        [data-loading]:not([data-part]),
+        [data-swap],
+        [data-reveal="off"],
+        .ages,
+        .chorus
+      ),
+    html:not([data-opened])
+      [data-entrance]:not(
+        [data-carried],
+        [data-unlit],
+        [data-choreo="account"]
+      ):has(:is([data-backdrop], [data-reel]):not([data-ready]))
+      main:not([aria-busy="true"])
+      :is(main > *, :has([data-scene-part="backdrop"]) > *):not(
+        [data-scene-part="backdrop"],
+        :has([data-scene-part="backdrop"]),
+        :has([data-loading]:not([data-part]), [data-loading-ghost]),
+        [data-reel] > [aria-hidden="true"],
+        [data-loading]:not([data-part]),
+        [data-swap],
+        [data-reveal="off"],
+        .ages,
+        .chorus
+      ) {
+      animation: none;
+      opacity: 0;
+    }
+  }
+  main [data-swap-children] [data-loading] > * {
+    animation: skeleton-wait var(--skeleton-wait) backwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-swap],
+    [data-swap-children] > *,
+    main [data-swap],
+    main [data-swap-children] > * {
+      animation: none;
+    }
+  }
+}
